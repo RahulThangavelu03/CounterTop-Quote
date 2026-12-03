@@ -4,6 +4,8 @@ import ShapeSelector from './ShapeSelector';
 
 import DimensionInputs from './DimensionInputs';
 
+
+
 import CountertopDrawing from './CountertopDrawing';
 
 type Shape = 'Rectangle' | 'L' | 'U';
@@ -15,8 +17,9 @@ function CountertopEditor() {
 
 const [selectedShape, setSelectedShape] = useState<Shape | null>(null);
 
-const [length, setLength] = useState<number>(0);
-const [width, setWidth] = useState<number>(0);
+const [length, setLength] = useState<number | null>(null);
+const [width, setWidth] = useState<number | null>(null);
+const[depth, setDepth] = useState<number | null>(null);
 
   return (
     <div>
@@ -29,13 +32,21 @@ const [width, setWidth] = useState<number>(0);
         
          
             <ShapeSelector selectedShape={selectedShape} onShapeSelect={setSelectedShape} />
-            <DimensionInputs width={width} length={length} onWidthChange={setWidth} onLengthChange={setLength} />
+
+            {selectedShape !== null && (
+
+
+            <DimensionInputs width={width} length={length} depth={depth} onWidthChange={setWidth} 
+            onLengthChange={setLength} onDepthChange={setDepth} selectedShape={selectedShape}/>
+            
+            )}
+            
          
           <div>Price Estimate</div>
         </div>
 
         <div id="editor-drawing">
-         <CountertopDrawing length={length} width={width} />
+         <CountertopDrawing length={length} width={width} depth={depth} selectedShape={selectedShape} />
         </div>
       </div>
     </div>
