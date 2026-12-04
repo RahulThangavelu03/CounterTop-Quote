@@ -5,6 +5,7 @@ import ShapeSelector from './ShapeSelector';
 import DimensionInputs from './DimensionInputs';
 import MaterialSelector from './MaterialSelector';
 
+import EdgeSelector from './EdgeSelector';
 
 
 import CountertopDrawing from './CountertopDrawing';
@@ -12,6 +13,9 @@ import CountertopDrawing from './CountertopDrawing';
 type Shape = 'Rectangle' | 'L' | 'U';
 
 type Material = 'Granite' | 'Quartz' | 'Marble';
+
+type EdgeProfile = 'Eased' | 'Bullnose' | 'Ogee';
+
 
 
 
@@ -26,6 +30,8 @@ const[depth, setDepth] = useState<number | null>(null);
 
 const [selectedMaterial, setSelectedMaterial] = useState<Material>('Granite');
 
+const [selectedEdge, setSelectedEdge] = useState<EdgeProfile>('Eased');
+
 const [price, setPrice] = useState<number>(0);
 
 
@@ -36,6 +42,12 @@ const materialPrices = {
   Marble: 75
 };
 
+
+const edgePrices = {
+  Eased: 0,
+  Bullnose: 12,
+  Ogee: 20
+};
 
 const calculatePrice = () => {
 
@@ -64,15 +76,29 @@ const calculatePrice = () => {
       length * depth + 2 * width * depth - 2 * depth * depth;
   } 
   else {
-    return 0;
+    setPrice(0);
   }
 
   const areaInSquareFeet = areaInSquareInches / 144;
   const pricePerSquareFoot = materialPrices[selectedMaterial];
 
+
 console.log(`areaInSquareFeet: ${areaInSquareFeet}, pricePerSquareFoot: ${pricePerSquareFoot}`);
 
-  setPrice(areaInSquareFeet * pricePerSquareFoot);
+  
+
+
+//caluculate edge length in inches
+let edgeLengthInInches = 2 * (length + width);
+
+// convert edge length to feet and calculate edge cost
+const edgeLengthInFeet = edgeLengthInInches / 12;
+const edgeCost = edgeLengthInFeet * edgePrices[selectedEdge];
+
+//total price is material cost + edge cost
+setPrice(areaInSquareFeet * pricePerSquareFoot + edgeCost);
+
+
 
   console.log(`inside: $${(areaInSquareFeet * pricePerSquareFoot).toFixed(2)}`);
 };
@@ -81,7 +107,7 @@ console.log(`areaInSquareFeet: ${areaInSquareFeet}, pricePerSquareFoot: ${priceP
 
 useEffect(() => {
   calculatePrice();
-}, [length,width,depth,selectedShape,selectedMaterial]);
+}, [length,width,depth,selectedShape,selectedMaterial, selectedEdge]);
 
 
   console.log(`outside: $${(price).toFixed(2)}`);
@@ -110,7 +136,7 @@ useEffect(() => {
             )}
             <MaterialSelector selectedMaterial={selectedMaterial} onMaterialChange={setSelectedMaterial} />
             
-         
+            <EdgeSelector selectedEdge={selectedEdge} onEdgeSelect={setSelectedEdge} />
           <div>Price Estimate</div>
           <div>${price.toFixed(2)}</div>
         </div>

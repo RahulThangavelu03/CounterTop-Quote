@@ -4,6 +4,8 @@ function MaterialSelector({ selectedMaterial, onMaterialChange }: { selectedMate
     console.log(`Selected material: ${material}`);
   };
 
+  
+
   return (
     <div id="material-selector">
       <div>Material</div>
