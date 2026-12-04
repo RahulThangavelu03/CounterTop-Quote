@@ -10,6 +10,8 @@ import CountertopDrawing from './CountertopDrawing';
 
 type Shape = 'Rectangle' | 'L' | 'U';
 
+type Material = 'Granite' | 'Quartz' | 'Marble';
+
 
 
 function CountertopEditor() {
@@ -20,6 +22,8 @@ const [selectedShape, setSelectedShape] = useState<Shape | null>(null);
 const [length, setLength] = useState<number | null>(null);
 const [width, setWidth] = useState<number | null>(null);
 const[depth, setDepth] = useState<number | null>(null);
+
+const [selectedMaterial, setSelectedMaterial] = useState<Material>('Granite');
 
   return (
     <div>
