@@ -10,11 +10,15 @@ import EdgeSelector from './EdgeSelector';
 
 import CountertopDrawing from './CountertopDrawing';
 
+import CornerSelector from './CornerSelector';
+
 type Shape = 'Rectangle' | 'L' | 'U';
 
 type Material = 'Granite' | 'Quartz' | 'Marble';
 
 type EdgeProfile = 'Eased' | 'Bullnose' | 'Ogee';
+
+type CornerStyle = 'Standard' | 'Rounded' | 'Beveled';
 
 
 
@@ -34,6 +38,10 @@ const [selectedEdge, setSelectedEdge] = useState<EdgeProfile>('Eased');
 
 const [price, setPrice] = useState<number>(0);
 
+const [selectedCorner, setSelectedCorner] = useState<CornerStyle>('Standard');
+
+
+
 
 
 const materialPrices = {
@@ -49,12 +57,21 @@ const edgePrices = {
   Ogee: 20
 };
 
+
+
+const cornerPrices = {
+  Standard: 0,
+  Rounded: 8,
+  Beveled: 12
+};
+
+
 const calculatePrice = () => {
 
   console.log(`Calculating price with length: ${length}, width: ${width}, depth: ${depth}, selectedShape: ${selectedShape}, selectedMaterial: ${selectedMaterial}`);
  
   
-  if (length === null || width === null  || selectedMaterial === null) {
+  if (length === null || width === null || length <= 0 || width <= 0) {
     return setPrice(0);
   }
 
@@ -64,19 +81,29 @@ const calculatePrice = () => {
 
   let areaInSquareInches = 0;
 
+  let cornerCount = 0;
+
+  let cornerCost = 0;
+
   if (selectedShape === 'Rectangle') {
     areaInSquareInches = length * width;
+    cornerCount = 4;
+    cornerCost = cornerCount * cornerPrices[selectedCorner];
   } 
   else if (selectedShape === 'L' && depth !== null) {
-    areaInSquareInches =
-      length * depth + width * depth - depth * depth;
+    areaInSquareInches = length * depth + width * depth - depth * depth;
+    cornerCount = 6;
+    cornerCost = cornerCount * cornerPrices[selectedCorner];
   } 
   else if (selectedShape === 'U' && depth !== null) {
-    areaInSquareInches =
-      length * depth + 2 * width * depth - 2 * depth * depth;
+    areaInSquareInches = length * depth + 2 * width * depth - 2 * depth * depth;
+    cornerCount = 8;
+    cornerCost = cornerCount * cornerPrices[selectedCorner];
+
   } 
   else {
     setPrice(0);
+    return;
   }
 
   const areaInSquareFeet = areaInSquareInches / 144;
@@ -89,14 +116,15 @@ console.log(`areaInSquareFeet: ${areaInSquareFeet}, pricePerSquareFoot: ${priceP
 
 
 //caluculate edge length in inches
-let edgeLengthInInches = 2 * (length + width);
+let edgeLengthInInches = selectedShape === 'U'? 2 * length + 4 * width - 2 * depth! : 2 * (length + width);
 
 // convert edge length to feet and calculate edge cost
 const edgeLengthInFeet = edgeLengthInInches / 12;
 const edgeCost = edgeLengthInFeet * edgePrices[selectedEdge];
 
+
 //total price is material cost + edge cost
-setPrice(areaInSquareFeet * pricePerSquareFoot + edgeCost);
+setPrice(areaInSquareFeet * pricePerSquareFoot + edgeCost +cornerCost);
 
 
 
@@ -135,10 +163,15 @@ useEffect(() => {
             
             )}
             <MaterialSelector selectedMaterial={selectedMaterial} onMaterialChange={setSelectedMaterial} />
+
+            
             
             <EdgeSelector selectedEdge={selectedEdge} onEdgeSelect={setSelectedEdge} />
+
+            <CornerSelector selectedCorner={selectedCorner} onCornerSelect={setSelectedCorner} />
           <div>Price Estimate</div>
           <div>${price.toFixed(2)}</div>
+          
         </div>
 
         <div id="editor-drawing">

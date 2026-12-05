@@ -87,3 +87,13 @@ th { font-weight: 600; background: #eef1f4; }
   color: white;
   border: 1px solid #2563eb;
 } 
+
+.corner-buttons{
+  display: flex;
+  gap: 10px;
+}
+#corner-selector button.selected {
+  background-color: #2563eb;
+  color: white;
+  border: 1px solid #2563eb;
+}
