@@ -5,9 +5,9 @@ function CountertopEditor({ selectedCorner, onCornerSelect }: { selectedCorner: 
 
             <div className="corner-selector">
 
-                <button className={selectedCorner === 'Standard' ? 'active' : ''} onClick={() => onCornerSelect('Standard')}>Standard</button>
-                <button className={selectedCorner === 'Rounded' ? 'active' : ''} onClick={() => onCornerSelect('Rounded')}>Rounded</button>
-                <button className={selectedCorner === 'Beveled' ? 'active' : ''} onClick={() => onCornerSelect('Beveled')}>Beveled</button>
+                <button className={selectedCorner === 'Standard' ? 'selected' : ''} onClick={() => onCornerSelect('Standard')}>Standard</button>
+                <button className={selectedCorner === 'Rounded' ? 'selected' : ''} onClick={() => onCornerSelect('Rounded')}>Rounded</button>
+                <button className={selectedCorner === 'Beveled' ? 'selected' : ''} onClick={() => onCornerSelect('Beveled')}>Beveled</button>
             </div>
 
 

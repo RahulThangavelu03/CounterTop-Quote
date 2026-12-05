@@ -92,8 +92,19 @@ th { font-weight: 600; background: #eef1f4; }
   display: flex;
   gap: 10px;
 }
-#corner-selector button.selected {
+.corner-selector button.selected {
   background-color: #2563eb;
   color: white;
   border: 1px solid #2563eb;
 }
+
+
+.sink-buttons{
+  display: flex;
+  gap: 10px;
+}
+.sink-selector button.selected {
+  background-color: #2563eb;
+  color: white;
+  border: 1px solid #2563eb;
+} 

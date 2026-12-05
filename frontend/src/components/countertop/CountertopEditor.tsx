@@ -12,6 +12,8 @@ import CountertopDrawing from './CountertopDrawing';
 
 import CornerSelector from './CornerSelector';
 
+import SinkSelector from './SinkSelector';
+
 type Shape = 'Rectangle' | 'L' | 'U';
 
 type Material = 'Granite' | 'Quartz' | 'Marble';
@@ -19,6 +21,9 @@ type Material = 'Granite' | 'Quartz' | 'Marble';
 type EdgeProfile = 'Eased' | 'Bullnose' | 'Ogee';
 
 type CornerStyle = 'Standard' | 'Rounded' | 'Beveled';
+
+
+type SinkType = 'None' | 'Single' | 'Double';
 
 
 
@@ -39,6 +44,8 @@ const [selectedEdge, setSelectedEdge] = useState<EdgeProfile>('Eased');
 const [price, setPrice] = useState<number>(0);
 
 const [selectedCorner, setSelectedCorner] = useState<CornerStyle>('Standard');
+
+const [selectedSink, setSelectedSink] = useState<SinkType>('None');
 
 
 
@@ -63,6 +70,14 @@ const cornerPrices = {
   Standard: 0,
   Rounded: 8,
   Beveled: 12
+};
+
+
+
+const sinkPrices = {
+  None: 0,
+  Single: 150,
+  Double: 250,
 };
 
 
@@ -122,20 +137,26 @@ let edgeLengthInInches = selectedShape === 'U'? 2 * length + 4 * width - 2 * dep
 const edgeLengthInFeet = edgeLengthInInches / 12;
 const edgeCost = edgeLengthInFeet * edgePrices[selectedEdge];
 
+// calculate sink cost
+const sinkCost = sinkPrices[selectedSink];
+
 
 //total price is material cost + edge cost
-setPrice(areaInSquareFeet * pricePerSquareFoot + edgeCost +cornerCost);
+setPrice(areaInSquareFeet * pricePerSquareFoot + edgeCost +cornerCost + sinkCost);
+
+console.log(`areaInSquareFeet: ${areaInSquareFeet}, pricePerSquareFoot: ${pricePerSquareFoot}, edgeCost: ${edgeCost}, cornerCost: ${cornerCost}, sinkCost: ${sinkCost}`);
+
+console.log(`Total price: $${(areaInSquareFeet * pricePerSquareFoot + edgeCost + cornerCost + sinkCost).toFixed(2)}`);
 
 
-
-  console.log(`inside: $${(areaInSquareFeet * pricePerSquareFoot).toFixed(2)}`);
+  console.log(`inside: $${(areaInSquareFeet * pricePerSquareFoot + edgeCost + cornerCost + sinkCost).toFixed(2)}`);
 };
 
 
 
 useEffect(() => {
   calculatePrice();
-}, [length,width,depth,selectedShape,selectedMaterial, selectedEdge]);
+}, [length,width,depth,selectedShape,selectedMaterial, selectedEdge, selectedCorner, selectedSink]);
 
 
   console.log(`outside: $${(price).toFixed(2)}`);
@@ -169,6 +190,9 @@ useEffect(() => {
             <EdgeSelector selectedEdge={selectedEdge} onEdgeSelect={setSelectedEdge} />
 
             <CornerSelector selectedCorner={selectedCorner} onCornerSelect={setSelectedCorner} />
+
+            <SinkSelector selectedSink={selectedSink} onSinkSelect={setSelectedSink} />
+            
           <div>Price Estimate</div>
           <div>${price.toFixed(2)}</div>
           
