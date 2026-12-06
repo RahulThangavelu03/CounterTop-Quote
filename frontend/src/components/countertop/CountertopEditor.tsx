@@ -14,6 +14,8 @@ import CornerSelector from './CornerSelector';
 
 import SinkSelector from './SinkSelector';
 
+import PriceBreakdown from './PriceBreakdown';
+
 type Shape = 'Rectangle' | 'L' | 'U';
 
 type Material = 'Granite' | 'Quartz' | 'Marble';
@@ -81,77 +83,74 @@ const sinkPrices = {
 };
 
 
+
+
+
+
+
 const calculatePrice = () => {
+  // Default values when dimensions are invalid
+  let materialCost = 0;
+  let edgeCost = 0;
+  let cornerCost = 0;
+  let sinkCost = 0;
 
-  console.log(`Calculating price with length: ${length}, width: ${width}, depth: ${depth}, selectedShape: ${selectedShape}, selectedMaterial: ${selectedMaterial}`);
- 
-  
-  if (length === null || width === null || length <= 0 || width <= 0) {
-    return setPrice(0);
-  }
-
-  if(depth === null && selectedShape !== 'Rectangle'){
-    return setPrice(0);
+  if (
+    length === null ||
+    width === null ||
+    length <= 0 ||
+    width <= 0 ||
+    selectedShape === null
+  ) {
+    return { materialCost, edgeCost, cornerCost, sinkCost, totalPrice: 0 };
   }
 
   let areaInSquareInches = 0;
-
   let cornerCount = 0;
-
-  let cornerCost = 0;
 
   if (selectedShape === 'Rectangle') {
     areaInSquareInches = length * width;
     cornerCount = 4;
-    cornerCost = cornerCount * cornerPrices[selectedCorner];
-  } 
-  else if (selectedShape === 'L' && depth !== null) {
+  } else if (selectedShape === 'L' && depth !== null) {
     areaInSquareInches = length * depth + width * depth - depth * depth;
     cornerCount = 6;
-    cornerCost = cornerCount * cornerPrices[selectedCorner];
-  } 
-  else if (selectedShape === 'U' && depth !== null) {
+  } else if (selectedShape === 'U' && depth !== null) {
     areaInSquareInches = length * depth + 2 * width * depth - 2 * depth * depth;
     cornerCount = 8;
-    cornerCost = cornerCount * cornerPrices[selectedCorner];
-
-  } 
-  else {
-    setPrice(0);
-    return;
+  } else {
+    return { materialCost, edgeCost, cornerCost, sinkCost, totalPrice: 0 };
   }
 
   const areaInSquareFeet = areaInSquareInches / 144;
-  const pricePerSquareFoot = materialPrices[selectedMaterial];
+
+  materialCost = areaInSquareFeet * materialPrices[selectedMaterial];
+
+  cornerCost = cornerCount * cornerPrices[selectedCorner];
+
+  const edgeLengthInInches =
+    selectedShape === 'U'
+      ? 2 * length + 4 * width - 2 * depth!
+      : 2 * (length + width);
+
+      console.log("selectedEdge =========",selectedEdge)
+
+      console.log("ooooooooooooo",edgePrices[selectedEdge])
 
 
-console.log(`areaInSquareFeet: ${areaInSquareFeet}, pricePerSquareFoot: ${pricePerSquareFoot}`);
+
+  edgeCost = (edgeLengthInInches / 12) * edgePrices[selectedEdge];
 
   
 
+  sinkCost = sinkPrices[selectedSink];
 
-//caluculate edge length in inches
-let edgeLengthInInches = selectedShape === 'U'? 2 * length + 4 * width - 2 * depth! : 2 * (length + width);
+  const totalPrice = materialCost + edgeCost + cornerCost + sinkCost;
 
-// convert edge length to feet and calculate edge cost
-const edgeLengthInFeet = edgeLengthInInches / 12;
-const edgeCost = edgeLengthInFeet * edgePrices[selectedEdge];
-
-// calculate sink cost
-const sinkCost = sinkPrices[selectedSink];
-
-
-//total price is material cost + edge cost
-setPrice(areaInSquareFeet * pricePerSquareFoot + edgeCost +cornerCost + sinkCost);
-
-console.log(`areaInSquareFeet: ${areaInSquareFeet}, pricePerSquareFoot: ${pricePerSquareFoot}, edgeCost: ${edgeCost}, cornerCost: ${cornerCost}, sinkCost: ${sinkCost}`);
-
-console.log(`Total price: $${(areaInSquareFeet * pricePerSquareFoot + edgeCost + cornerCost + sinkCost).toFixed(2)}`);
-
-
-  console.log(`inside: $${(areaInSquareFeet * pricePerSquareFoot + edgeCost + cornerCost + sinkCost).toFixed(2)}`);
+  return { materialCost, edgeCost, cornerCost, sinkCost, totalPrice };
 };
 
+
+let pricing = calculatePrice();
 
 
 useEffect(() => {
@@ -159,8 +158,16 @@ useEffect(() => {
 }, [length,width,depth,selectedShape,selectedMaterial, selectedEdge, selectedCorner, selectedSink]);
 
 
+
+
   console.log(`outside: $${(price).toFixed(2)}`);
 
+
+  console.log("materialCost : ", pricing.materialCost,
+  "edgeCost :", pricing.edgeCost,
+  "cornerCost :", pricing.cornerCost,
+  "sinkCost :", pricing.sinkCost,
+  "totalPrice :" ,pricing.totalPrice)
 
 
 
@@ -192,9 +199,14 @@ useEffect(() => {
             <CornerSelector selectedCorner={selectedCorner} onCornerSelect={setSelectedCorner} />
 
             <SinkSelector selectedSink={selectedSink} onSinkSelect={setSelectedSink} />
-            
-          <div>Price Estimate</div>
-          <div>${price.toFixed(2)}</div>
+            <PriceBreakdown
+  materialCost={pricing.materialCost}
+  edgeCost={pricing.edgeCost}
+  cornerCost={pricing.cornerCost}
+  sinkCost={pricing.sinkCost}
+  totalPrice={pricing.totalPrice}
+/>
+         
           
         </div>
 

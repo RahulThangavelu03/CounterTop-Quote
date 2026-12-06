@@ -3,7 +3,7 @@ function SinkSelector({ selectedSink, onSinkSelect }: { selectedSink: SinkType; 
         <div className="sink-selector">
 
             <div className="sink-buttons">
-            <button className={selectedSink === 'None' ? 'selected' : ''} onClick={() => onSinkSelect('NoSink')}>No Sink</button>
+            <button className={selectedSink === 'None' ? 'selected' : ''} onClick={() => onSinkSelect('None')}>No Sink</button>
             <button className={selectedSink === 'Single' ? 'selected' : ''} onClick={() => onSinkSelect('Single')}>Single Sink</button>
             <button className={selectedSink === 'Double' ? 'selected' : ''} onClick={() => onSinkSelect('Double')}>Double Sink</button>
         </div>
