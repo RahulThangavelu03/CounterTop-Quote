@@ -1,4 +1,4 @@
-import { useState,useEffect } from 'react';
+import { useState} from 'react';
 
 import ShapeSelector from './ShapeSelector';
 
@@ -43,7 +43,7 @@ const [selectedMaterial, setSelectedMaterial] = useState<Material>('Granite');
 
 const [selectedEdge, setSelectedEdge] = useState<EdgeProfile>('Eased');
 
-const [price, setPrice] = useState<number>(0);
+
 
 const [selectedCorner, setSelectedCorner] = useState<CornerStyle>('Standard');
 
@@ -211,7 +211,7 @@ useEffect(() => {
         </div>
 
         <div id="editor-drawing">
-         <CountertopDrawing length={length} width={width} depth={depth} selectedShape={selectedShape} />
+         <CountertopDrawing length={length} width={width} depth={depth} selectedShape={selectedShape}  selectedSink={selectedSink}/>
         </div>
       </div>
     </div>

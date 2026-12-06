@@ -3,6 +3,7 @@ type CountertopDrawingProps  = {
   length: number | null;
   depth: number | null;
   selectedShape: 'Rectangle' | 'L' | 'U' | null;
+  selectedSink: 'None' | 'Single' | 'Double';
  
 };
 
@@ -13,7 +14,7 @@ type Point = {
 }
 
 
-function CountertopDrawing({length, width,depth,selectedShape}: CountertopDrawingProps) {
+function CountertopDrawing({length, width,depth,selectedShape ,selectedSink}: CountertopDrawingProps) {
 
 
 
@@ -63,6 +64,30 @@ const rectHeight = isValid ? width * scale : 0;
 
 const x = isValid ? (500 - rectWidth) / 2 : 0;
 const y = isValid ? (300 - rectHeight) / 2 : 0;
+
+
+
+
+// Single sink
+const sinkWidth = rectWidth * 0.35;
+const sinkHeight = rectHeight * 0.35;
+
+const sinkX = x + (rectWidth - sinkWidth) / 2;
+const sinkY = y + (rectHeight - sinkHeight) / 2;
+
+// Double sinks
+const doubleSinkWidth = rectWidth * 0.30;
+const doubleSinkHeight = rectHeight * 0.35;
+const sinkGap = rectWidth * 0.05;
+
+// Total width of both sinks and the gap
+const totalSinkWidth = doubleSinkWidth * 2 + sinkGap;
+
+// Center the complete group
+const firstSinkX = x + (rectWidth - totalSinkWidth) / 2;
+const secondSinkX = firstSinkX + doubleSinkWidth + sinkGap;
+
+const doubleSinkY = y + (rectHeight - doubleSinkHeight) / 2;
 
 
 let points : Point[] = [];
@@ -133,24 +158,121 @@ polygonPoints = scaledPoints.map((point) => {
 
 
 
+// L-shaped sink dimensions
+const lSinkWidth = length * scale * 0.30;
+const lSinkHeight = depth! * scale * 0.45;
+
+// Center within the top horizontal arm
+const lSinkX = x + (rectWidth - lSinkWidth) / 2;
+const lSinkY = y + (depth! * scale - lSinkHeight) / 2;
+
+// Double sink dimensions
+const lDoubleSinkWidth = length * scale * 0.22;
+const lDoubleSinkHeight = depth! * scale * 0.25;
+
+const lSinkGap = length * scale * 0.04;
+
+const lTotalSinkWidth =
+  lDoubleSinkWidth * 2 + lSinkGap;
+
+const lFirstSinkX =
+  x + (rectWidth - lTotalSinkWidth) / 2;
+
+const lSecondSinkX =
+  lFirstSinkX + lDoubleSinkWidth + lSinkGap;
+
+const lDoubleSinkY =
+  y + (depth! * scale - lDoubleSinkHeight) / 2;
+
+
+
+
+  // U-shaped sink area (between the two arms)
+const uSinkAreaWidth = (length - 2 * depth!) * scale;
+const uSinkHeight = depth! * scale;
+
+// Single sink
+const uSinkWidth = uSinkAreaWidth * 0.65;
+const uSinkX = x + depth! * scale + (uSinkAreaWidth - uSinkWidth) / 2;
+const uSinkY = y + (uSinkHeight - uSinkHeight * 0.45) / 2;
+const uSingleSinkHeight = uSinkHeight * 0.45;
+
+// Double sinks
+const uDoubleSinkWidth = uSinkAreaWidth * 0.30;
+const uSinkGap = uSinkAreaWidth * 0.06;
+const uTotalSinkWidth = uDoubleSinkWidth * 2 + uSinkGap;
+
+const uFirstSinkX =
+  x + depth! * scale + (uSinkAreaWidth - uTotalSinkWidth) / 2;
+
+const uSecondSinkX = uFirstSinkX + uDoubleSinkWidth + uSinkGap;
+const uDoubleSinkY = uSinkY;
+
+
+
 return (
   <div>
     <svg viewBox="0 0 500 300">
       {isValid && selectedShape === 'Rectangle' && (
 
         <>
+
         <rect
-          x={x}
-          y={y}
-          width={rectWidth}
-          height={rectHeight}
-          fill="#d6d3d1"
-          stroke="black"
-          strokeWidth="3"
+  x={x}
+  y={y}
+  width={rectWidth}
+  height={rectHeight}
+  fill="#d6d3d1"
+  stroke="black"
+  strokeWidth="3"
+/>
+        
 
           
-        />
+        
 
+
+{/* Single Sink */}
+{selectedSink === 'Single' && (
+  <rect
+    x={sinkX}
+    y={sinkY}
+    width={sinkWidth}
+    height={sinkHeight}
+    fill="#dbeafe"
+    stroke="#2563eb"
+    strokeWidth="2"
+    rx="8"
+  />
+)}
+
+{/* Double Sink */}
+{selectedSink === 'Double' && (
+  <>
+    <rect
+      x={firstSinkX}
+      y={doubleSinkY}
+      width={doubleSinkWidth}
+      height={doubleSinkHeight}
+      fill="#dbeafe"
+      stroke="#2563eb"
+      strokeWidth="2"
+      rx="8"
+    />
+
+    <rect
+      x={secondSinkX}
+      y={doubleSinkY}
+      width={doubleSinkWidth}
+      height={doubleSinkHeight}
+      fill="#dbeafe"
+      stroke="#2563eb"
+      strokeWidth="2"
+      rx="8"
+    />
+  </>
+)}
+    
 {/* Length */}
         <text x={x+rectWidth/2} y={y - 10} textAnchor="middle">
   {length} inches
@@ -198,13 +320,64 @@ return (
 </text>
 
 {/* depth */}
-  <text
-  x={x + (length + depth) * scale / 2}
-  y={y + depth * scale - 10}
+ 
+
+
+
+
+<text
+  x={x + (depth! * scale) / 2}
+  y={y + (depth! * scale) / 2}
   textAnchor="middle"
+  dominantBaseline="middle"
+  fontSize="14"
+  fill="#111827"
+  fontWeight="normal"
 >
   {depth} inches
 </text>
+
+
+{/* L Shape - Single Sink */}
+{selectedSink === 'Single' && (
+  <rect
+    x={lSinkX}
+    y={lSinkY}
+    width={lSinkWidth}
+    height={lSinkHeight}
+    fill="#dbeafe"
+    stroke="#2563eb"
+    strokeWidth="2"
+    rx="4"
+  />
+)}
+
+{/* L Shape - Double Sink */}
+{selectedSink === 'Double' && (
+  <>
+    <rect
+      x={lFirstSinkX}
+      y={lDoubleSinkY}
+      width={lDoubleSinkWidth}
+      height={lDoubleSinkHeight}
+      fill="#dbeafe"
+      stroke="#2563eb"
+      strokeWidth="2"
+      rx="4"
+    />
+
+    <rect
+      x={lSecondSinkX}
+      y={lDoubleSinkY}
+      width={lDoubleSinkWidth}
+      height={lDoubleSinkHeight}
+      fill="#dbeafe"
+      stroke="#2563eb"
+      strokeWidth="2"
+      rx="4"
+    />
+  </>
+)}
 
   </>
 )}
@@ -236,26 +409,78 @@ return (
 
 {/* Left arm depth */}
 <text
-  x={x + depth * scale + 25}
-  y={y + rectHeight / 2}
+  x={x + (depth! * scale) / 2}
+  y={y + (rectHeight + depth! * scale) / 2}
   textAnchor="middle"
-  transform={`rotate(-90, ${x + depth * scale + 15}, ${y + rectHeight / 2})`}
+  dominantBaseline="middle"
+  fontSize="14"
+  fill="#111827"
+  fontWeight="normal"
+  transform={`rotate(-90, ${x + (depth! * scale) / 2}, ${y + (rectHeight + depth! * scale) / 2})`}
 >
   {depth} inches
 </text>
 
 {/* Right arm depth */}
 <text
-  x={x + (length - depth) * scale - 25}
-  y={y + rectHeight / 2}
+  x={x + rectWidth - (depth! * scale) / 2}
+  y={y + (rectHeight + depth! * scale) / 2}
   textAnchor="middle"
-  transform={`rotate(-90, ${x + (length - depth) * scale - 15}, ${y + rectHeight / 2})`}
+  dominantBaseline="middle"
+  fontSize="14"
+  fill="#111827"
+  fontWeight="normal"
+  transform={`rotate(-90, ${x + rectWidth - (depth! * scale) / 2}, ${y + (rectHeight + depth! * scale) / 2})`}
 >
   {depth} inches
 </text>
 
+{selectedSink === 'Single' && (
+  <rect
+    x={uSinkX}
+    y={uSinkY}
+    width={uSinkWidth}
+    height={uSingleSinkHeight}
+    fill="#dbeafe"
+    stroke="#2563eb"
+    strokeWidth="2"
+    rx="2"
+  />
+)}
+
+{selectedSink === 'Double' && (
+  <>
+    <rect
+      x={uFirstSinkX}
+      y={uDoubleSinkY}
+      width={uDoubleSinkWidth}
+      height={uSingleSinkHeight}
+      fill="#dbeafe"
+      stroke="#2563eb"
+      strokeWidth="2"
+      rx="2"
+    />
+
+    <rect
+      x={uSecondSinkX}
+      y={uDoubleSinkY}
+      width={uDoubleSinkWidth}
+      height={uSingleSinkHeight}
+      fill="#dbeafe"
+      stroke="#2563eb"
+      strokeWidth="2"
+      rx="2"
+    />
   </>
 )}
+
+  </>
+)}
+
+
+
+
+
     </svg>
   </div>
 );
