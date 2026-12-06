@@ -10,11 +10,11 @@ function PriceBreakdown({ materialCost, edgeCost, cornerCost, sinkCost, totalPri
   return (
     <div>
       <h3>Price Breakdown</h3>
-      <p>Material Cost: ${materialCost}</p>
+      <p>Material Cost: ${materialCost.toFixed(2)}</p>
       <p>Edge Cost: ${edgeCost}</p>
       <p>Corner Cost: ${cornerCost}</p>
       <p>Sink Cost: ${sinkCost}</p>
-      <p>Total Price:${totalPrice} </p>
+      <p>Total Price:${totalPrice.toFixed(2)} </p>
     </div>
   );
 }   

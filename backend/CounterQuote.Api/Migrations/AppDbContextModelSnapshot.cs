@@ -23,6 +23,12 @@ namespace CounterQuote.Api.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
+                    b.Property<decimal?>("CornerCost")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("CornerStyle")
+                        .HasColumnType("TEXT");
+
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("TEXT");
 
@@ -30,9 +36,39 @@ namespace CounterQuote.Api.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
+                    b.Property<double?>("Depth")
+                        .HasColumnType("REAL");
+
+                    b.Property<decimal?>("EdgeCost")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("EdgeProfile")
+                        .HasColumnType("TEXT");
+
+                    b.Property<double?>("Length")
+                        .HasColumnType("REAL");
+
                     b.Property<string>("Material")
                         .IsRequired()
                         .HasColumnType("TEXT");
+
+                    b.Property<decimal?>("MaterialCost")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Shape")
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal?>("SinkCost")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("SinkType")
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal?>("TotalPrice")
+                        .HasColumnType("TEXT");
+
+                    b.Property<double?>("Width")
+                        .HasColumnType("REAL");
 
                     b.HasKey("Id");
 

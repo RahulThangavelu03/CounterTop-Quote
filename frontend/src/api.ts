@@ -3,9 +3,25 @@ export interface Job {
   customerName: string;
   material: string;
   createdDate: string;
+
+  shape: string | null;
+  length: number | null;
+  width: number | null;
+  depth: number | null;
+
+  edgeProfile: string | null;
+  cornerStyle: string | null;
+  sinkType: string | null;
+
+  materialCost: number | null;
+  edgeCost: number | null;
+  cornerCost: number | null;
+  sinkCost: number | null;
+  totalPrice: number | null;
 }
 
-export type NewJob = Pick<Job, 'customerName' | 'material'>;
+
+export type NewJob = Omit<Job, 'id' | 'createdDate'>;
 
 async function request<T>(path: string, method = 'GET', body?: unknown): Promise<T> {
   const response = await fetch(path, {

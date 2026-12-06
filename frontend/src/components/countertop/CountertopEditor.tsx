@@ -1,4 +1,6 @@
 import { useState} from 'react';
+import { useNavigate } from 'react-router-dom';
+import { createJob } from '../../api';
 
 import ShapeSelector from './ShapeSelector';
 
@@ -48,6 +50,12 @@ const [selectedEdge, setSelectedEdge] = useState<EdgeProfile>('Eased');
 const [selectedCorner, setSelectedCorner] = useState<CornerStyle>('Standard');
 
 const [selectedSink, setSelectedSink] = useState<SinkType>('None');
+
+const navigate = useNavigate();
+
+const [customerName, setCustomerName] = useState('');
+const [saving, setSaving] = useState(false);
+const [error, setError] = useState('');
 
 
 
@@ -152,15 +160,56 @@ const calculatePrice = () => {
 
 let pricing = calculatePrice();
 
+const handleSave = async () => {
+  if (!customerName.trim()) {
+    setError('Please enter a customer name.');
+    return;
+  }
 
-useEffect(() => {
-  calculatePrice();
-}, [length,width,depth,selectedShape,selectedMaterial, selectedEdge, selectedCorner, selectedSink]);
+  if (
+    !selectedShape ||
+    !length ||
+    !width ||
+    length <= 0 ||
+    width <= 0 ||
+    (selectedShape !== 'Rectangle' && (!depth || depth <= 0))
+  ) {
+    setError('Please enter valid countertop dimensions.');
+    return;
+  }
+
+  setSaving(true);
+  setError('');
+
+  try {
+    const savedJob = await createJob({
+      customerName: customerName.trim(),
+      material: selectedMaterial,
+      shape: selectedShape,
+      length,
+      width,
+      depth,
+      edgeProfile: selectedEdge,
+      cornerStyle: selectedCorner,
+      sinkType: selectedSink,
+      materialCost: pricing.materialCost,
+      edgeCost: pricing.edgeCost,
+      cornerCost: pricing.cornerCost,
+      sinkCost: pricing.sinkCost,
+      totalPrice: pricing.totalPrice,
+    });
+
+    navigate(`/jobs/${savedJob.id}`);
+  } catch (err) {
+    setError(err instanceof Error ? err.message : 'Failed to save estimate.');
+  } finally {
+    setSaving(false);
+  }
+};
 
 
 
 
-  console.log(`outside: $${(price).toFixed(2)}`);
 
 
   console.log("materialCost : ", pricing.materialCost,
@@ -170,10 +219,30 @@ useEffect(() => {
   "totalPrice :" ,pricing.totalPrice)
 
 
+  function HandleNameChange(value){
+
+
+    setCustomerName(value)
+    setError("")
+
+
+  }
+  
 
   return (
     <div>
       <h1>Countertop Editor</h1>
+
+
+      <div className="form-group">
+      <label htmlFor="customerName">Customer Name</label>
+      <input
+      id="customerName"
+      type="text"
+      value={customerName}
+      onChange={(e) => HandleNameChange(e.target.value)}
+      placeholder="Enter customer name"/>
+    </div>
 
       <div id="editor-container">
         <div id="editor-sidebar">
@@ -213,6 +282,14 @@ useEffect(() => {
         <div id="editor-drawing">
          <CountertopDrawing length={length} width={width} depth={depth} selectedShape={selectedShape}  selectedSink={selectedSink}/>
         </div>
+      </div>
+
+      <div>
+      {error && <p className="error">{error}</p>}
+
+      <button onClick={handleSave} disabled={saving}>
+      {saving ? 'Saving...' : 'Save Estimate'}
+      </button>
       </div>
     </div>
   );
