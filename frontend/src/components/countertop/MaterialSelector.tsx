@@ -1,33 +1,28 @@
-function MaterialSelector({ selectedMaterial, onMaterialChange }: { selectedMaterial: Material; onMaterialChange: (material: Material) => void }) {
-  const handleMaterialSelect = (material: Material) => {
-    onMaterialChange(material);
-    console.log(`Selected material: ${material}`);
-  };
 
-  
+import type { MaterialSelectorProps, Material } from './types';
+
+function MaterialSelector({
+  selectedMaterial,
+  onMaterialChange,
+}: MaterialSelectorProps) {
+  const materials: Material[] = ['Granite', 'Quartz', 'Marble'];
 
   return (
-    <div id="material-selector">
-      <div>Material</div>
-      <button
-        onClick={() => handleMaterialSelect('Granite')}
-        className={selectedMaterial === 'Granite' ? 'selected' : ''}
-      >
-        Granite
-      </button>
-      <button
-        onClick={() => handleMaterialSelect('Quartz')}
-        className={selectedMaterial === 'Quartz' ? 'selected' : ''}
-      >
-        Quartz
-      </button>
-      <button
-        onClick={() => handleMaterialSelect('Marble')}
-        className={selectedMaterial === 'Marble' ? 'selected' : ''}
-      >
-        Marble
-      </button>
-      
+    <div className="selector-group">
+      <div className="selector-label">Material</div>
+
+      <div className="selector-buttons">
+        {materials.map((material) => (
+          <button
+            key={material}
+            type="button"
+            className={selectedMaterial === material ? 'selected' : ''}
+            onClick={() => onMaterialChange(material)}
+          >
+            {material}
+          </button>
+        ))}
+      </div>
     </div>
   );
 }

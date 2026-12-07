@@ -1,22 +1,47 @@
-type PriceBreakdownProps = {
-  materialCost: number;
-  edgeCost: number;
-  cornerCost: number;
-  sinkCost: number;
-  totalPrice: number;
-};
 
-function PriceBreakdown({ materialCost, edgeCost, cornerCost, sinkCost, totalPrice }: PriceBreakdownProps) {
+import type { PriceBreakdownProps } from "./types";
+
+function PriceBreakdown({
+  materialCost,
+  edgeCost,
+  cornerCost,
+  sinkCost,
+  totalPrice
+}: PriceBreakdownProps) {
   return (
-    <div>
-      <h3>Price Breakdown</h3>
-      <p>Material Cost: ${materialCost.toFixed(2)}</p>
-      <p>Edge Cost: ${edgeCost.toFixed(2)}</p>
-      <p>Corner Cost: ${cornerCost.toFixed(2)}</p>
-      <p>Sink Cost: ${sinkCost.toFixed(2)}</p>
-      <p>Total Price:${totalPrice.toFixed(2)} </p>
+    <div className="price-breakdown">
+      <h3>Estimated Price</h3>
+
+      <div className="price-row">
+        <span>Material</span>
+        <span>${materialCost.toFixed(2)}</span>
+      </div>
+
+      <div className="price-row">
+        <span>Edge Profile</span>
+        <span>${edgeCost.toFixed(2)}</span>
+      </div>
+
+      <div className="price-row">
+        <span>Corner Finish</span>
+        <span>${cornerCost.toFixed(2)}</span>
+      </div>
+
+      <div className="price-row">
+        <span>Sink</span>
+        <span>${sinkCost.toFixed(2)}</span>
+      </div>
+
+      <div className="price-total">
+        <span>Total Estimate</span>
+        <strong>${totalPrice.toFixed(2)}</strong>
+      </div>
+
+      <p className="price-note">
+        Pricing is based on the selected configuration.
+      </p>
     </div>
   );
-}   
+}
 
 export default PriceBreakdown;

@@ -1,20 +1,30 @@
-function CountertopEditor({ selectedCorner, onCornerSelect }: { selectedCorner: CornerStyle; onCornerSelect: (corner: CornerStyle) => void }) {   
 
-    return (
-        <div>
+import type { CornerSelectorProps, CornerStyle } from './types';
 
-            <div className="corner-selector">
+function CornerSelector({
+  selectedCorner,
+  onCornerSelect,
+}: CornerSelectorProps) {
+  const corners: CornerStyle[] = ['Standard', 'Rounded', 'Beveled'];
 
-                <button className={selectedCorner === 'Standard' ? 'selected' : ''} onClick={() => onCornerSelect('Standard')}>Standard</button>
-                <button className={selectedCorner === 'Rounded' ? 'selected' : ''} onClick={() => onCornerSelect('Rounded')}>Rounded</button>
-                <button className={selectedCorner === 'Beveled' ? 'selected' : ''} onClick={() => onCornerSelect('Beveled')}>Beveled</button>
-            </div>
+  return (
+    <div className="selector-group">
+      <div className="selector-label">Corner Finish</div>
 
-
-
-        </div>
-            )
-
+      <div className="selector-buttons">
+        {corners.map((corner) => (
+          <button
+            key={corner}
+            type="button"
+            className={selectedCorner === corner ? 'selected' : ''}
+            onClick={() => onCornerSelect(corner)}
+          >
+            {corner}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
 }
 
-export default CountertopEditor;
+export default CornerSelector;

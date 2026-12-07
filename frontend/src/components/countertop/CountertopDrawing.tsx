@@ -1,18 +1,4 @@
-type CountertopDrawingProps  = {
-  width: number | null;
-  length: number | null;
-  depth: number | null;
-  selectedShape: 'Rectangle' | 'L' | 'U' | null;
-  selectedSink: 'None' | 'Single' | 'Double';
- 
-};
-
-
-type Point = {
-  x: number;  
-  y: number;
-}
-
+import type { Point,CountertopDrawingProps } from "./types";
 
 function CountertopDrawing({length, width,depth,selectedShape ,selectedSink}: CountertopDrawingProps) {
 
@@ -95,6 +81,8 @@ let points : Point[] = [];
 let scaledPoints : Point[] = [];
 
 let polygonPoints = '';
+
+//L shape position calculations
 
 if (isValid && selectedShape === 'L') {
 
@@ -211,7 +199,17 @@ const uDoubleSinkY = uSinkY;
 
 
 return (
-  <div>
+
+
+    <div className="drawing-canvas">
+
+    {!isValid && (
+      <div className="drawing-placeholder">
+        <div className="placeholder-icon">◇</div>
+        <h3>Your countertop preview</h3>
+        <p>Select a shape and enter valid dimensions to see your design.</p>
+      </div>
+    )}
     <svg viewBox="0 0 500 300">
       {isValid && selectedShape === 'Rectangle' && (
 
@@ -325,14 +323,15 @@ return (
 
 
 
+
+
 <text
-  x={x + (depth! * scale) / 2}
-  y={y + (depth! * scale) / 2}
+  x={x + (depth! * scale) * 0.25}
+  y={y + (depth! * scale) * 0.75}
   textAnchor="middle"
   dominantBaseline="middle"
-  fontSize="14"
+  fontSize="12"
   fill="#111827"
-  fontWeight="normal"
 >
   {depth} inches
 </text>

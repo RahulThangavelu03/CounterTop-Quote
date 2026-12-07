@@ -1,114 +1,760 @@
-:root { font-family: system-ui, sans-serif; font-size: 14px; color: #1f2933; background: #f4f5f7; }
-body { margin: 0; }
-main { max-width: 960px; margin: 0 auto; padding: 16px; }
-h1 { font-size: 20px; margin: 8px 0; }
-h2 { font-size: 15px; margin: 0 0 8px; }
-a { color: #1d5fa8; }
-table { width: 100%; border-collapse: collapse; background: #fff; }
-th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #e1e5ea; }
-th { font-weight: 600; background: #eef1f4; }
-.app-header { display: flex; justify-content: space-between; align-items: center; padding: 8px 16px; background: #22303d; }
-.app-title { color: #fff; font-weight: 600; text-decoration: none; }
-.button { background: #1d5fa8; color: #fff; border: 0; border-radius: 4px; padding: 6px 12px; font: inherit; cursor: pointer; text-decoration: none; }
-.button:disabled { opacity: 0.6; cursor: default; }
-.card { background: #fff; border: 1px solid #e1e5ea; border-radius: 4px; padding: 12px; margin: 12px 0; }
-.form { display: grid; gap: 10px; max-width: 420px; }
-.form label { display: grid; gap: 4px; }
-.form input, .form select { font: inherit; padding: 5px 6px; border: 1px solid #c4ccd4; border-radius: 4px; }
-.errors { color: #a61b1b; background: #fdecec; border: 1px solid #f3c2c2; border-radius: 4px; padding: 8px; }
-.muted { color: #66727f; }
 
-#editor-container{
+/* =========================================
+   GLOBAL STYLES
+========================================= */
 
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
+:root {
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+  color: #1f2933;
+  background: #f4f5f7;
+}
 
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+h1 {
+  font-size: 26px;
+  margin: 8px 0;
+  color: #172033;
+}
+
+h2 {
+  font-size: 17px;
+  margin: 0 0 8px;
+}
+
+h3 {
+  margin: 0;
+}
+
+p {
+  line-height: 1.5;
+}
+
+a {
+  color: #1d5fa8;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 24px;
+  background: #22303d;
+}
+
+.app-title {
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.button {
+  display: inline-block;
+  background: #2563eb;
+  color: #fff;
+  border: 0;
+  border-radius: 6px;
+  padding: 9px 16px;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: #1d4ed8;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   GENERAL CARDS
+========================================= */
+
+.card {
+  background: #fff;
+  border: 1px solid #e1e5ea;
+  border-radius: 9px;
+  padding: 16px;
+  margin: 16px 0;
+}
+
+/* =========================================
+   FORMS
+========================================= */
+
+.form {
+  display: grid;
+  gap: 12px;
+  max-width: 420px;
+}
+
+.form label,
+.form-group {
+  display: grid;
+  gap: 6px;
+}
+
+.form input,
+.form select,
+.form-group input {
+  width: 100%;
+  font: inherit;
+  padding: 9px 10px;
+  border: 1px solid #c4ccd4;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.form input:focus,
+.form select:focus,
+.form-group input:focus,
+.dimension-inputs input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* =========================================
+   EDITOR PAGE
+========================================= */
+
+.editor-page {
+  width: 100%;
+}
+
+.page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.eyebrow {
+  color: #2563eb;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  margin: 0;
+}
+
+.page-description {
+  color: #667085;
+  font-size: 14px;
+  margin: 6px 0 0;
+}
+
+.customer-card {
+  background: #fff;
+  border: 1px solid #e5e9f0;
+  border-radius: 9px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  font-weight: 600;
+  color: #344054;
+}
+
+.form-group input {
+  max-width: 420px;
+}
+
+/* =========================================
+   EDITOR LAYOUT
+========================================= */
+
+#editor-container {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
 }
 
 #editor-sidebar {
-  width: 280px;
   display: flex;
   flex-direction: column;
   gap: 20px;
+  min-width: 0;
+  background: #fff;
+  border: 1px solid #e5e9f0;
+  border-radius: 10px;
+  padding: 18px;
 }
 
+.section-heading {
+  font-size: 16px;
+  font-weight: 700;
+  color: #172033;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e9edf2;
+}
 
+/* =========================================
+   COMMON SELECTOR STYLES
+========================================= */
+
+.selector-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.selector-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #344054;
+}
+
+.selector-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.selector-buttons button {
+  padding: 8px 12px;
+  border: 1px solid #d0d5dd;
+  border-radius: 6px;
+  background: #fff;
+  color: #344054;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.selector-buttons button:hover {
+  border-color: #2563eb;
+}
+
+.selector-buttons button.selected {
+  background: #2563eb;
+  color: #fff;
+  border-color: #2563eb;
+}
+
+/* =========================================
+   DIMENSION INPUTS
+========================================= */
+
+.dimension-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.dimension-inputs label {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #344054;
+}
+
+.dimension-inputs input {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid #c4ccd4;
+  border-radius: 6px;
+  font: inherit;
+  background: #fff;
+}
+
+/* =========================================
+   PRICE BREAKDOWN
+========================================= */
+
+.price-breakdown {
+  background: #f8fafc;
+  border: 1px solid #e5e9f0;
+  border-radius: 9px;
+  padding: 16px;
+}
+
+.price-breakdown h3 {
+  font-size: 15px;
+  color: #172033;
+  margin: 0 0 16px;
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid #e9edf2;
+  font-size: 13px;
+  color: #667085;
+}
+
+.price-row span:last-child {
+  color: #344054;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.price-total {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 16px;
+  padding: 14px;
+  background: #eff5ff;
+  border-radius: 7px;
+  color: #1e40af;
+}
+
+.price-total span {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.price-total strong {
+  font-size: 25px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.price-note {
+  color: #8490a0;
+  font-size: 11px;
+  line-height: 1.5;
+  margin: 12px 0 0;
+}
+
+/* =========================================
+   DRAWING PREVIEW
+========================================= */
 
 #editor-drawing {
-  flex: 1;
+  min-width: 0;
   min-height: 500px;
-  border: 1px solid #ccc;
+  background: #fff;
+  border: 1px solid #e5e9f0;
+  border-radius: 10px;
+  padding: 18px;
 }
 
-#shape-selector {
+.drawing-heading {
   display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.drawing-heading h2 {
+  color: #172033;
+  margin: 0;
+}
+
+.drawing-heading p {
+  color: #8490a0;
+  font-size: 12px;
+  margin: 5px 0 0;
+}
+
+.live-indicator {
+  color: #15803d;
+  background: #dcfce7;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.drawing-canvas {
+  min-height: 430px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  background-color: #fafbfc;
+  background-image: radial-gradient(
+    #dce2ea 0.8px,
+    transparent 0.8px
+  );
+  background-size: 20px 20px;
+  border-radius: 8px;
+}
+
+.countertop-svg {
+  width: 100%;
+  max-width: 650px;
+  height: auto;
+  overflow: visible;
+}
+
+.countertop-svg text {
+  fill: #344054;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.drawing-placeholder {
+  position: absolute;
+  z-index: 1;
+  text-align: center;
+  max-width: 280px;
+  padding: 20px;
+  color: #667085;
+}
+
+.placeholder-icon {
+  font-size: 36px;
+  color: #2563eb;
+}
+
+.drawing-placeholder h3 {
+  color: #344054;
+  font-size: 16px;
+  margin: 10px 0 6px;
+}
+
+.drawing-placeholder p {
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* =========================================
+   SAVE ESTIMATE
+========================================= */
+
+.save-section {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.save-button {
+  background: #2563eb;
+  color: #fff;
+  border: 0;
+  border-radius: 7px;
+  padding: 12px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.save-button:hover {
+  background: #1d4ed8;
+}
+
+.save-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   ERROR AND MUTED TEXT
+========================================= */
+
+.error,
+.errors {
+  color: #a61b1b;
+}
+
+.errors {
+  background: #fdecec;
+  border: 1px solid #f3c2c2;
+  border-radius: 6px;
+  padding: 8px;
+}
+
+.muted {
+  color: #66727f;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 800px) {
+  main {
+    padding: 16px;
+  }
+
+  #editor-container {
+    grid-template-columns: 1fr;
+  }
+
+  #editor-sidebar {
+    width: 100%;
+  }
+
+  #editor-drawing {
+    width: 100%;
+    min-height: 380px;
+  }
+
+  .drawing-canvas {
+    min-height: 340px;
+  }
+}
+
+@media (max-width: 480px) {
+  main {
+    padding: 12px;
+  }
+
+  .app-header {
+    padding: 12px 16px;
+  }
+
+  h1 {
+    font-size: 22px;
+  }
+
+  .page-heading {
+    align-items: flex-start;
+  }
+
+  .drawing-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .selector-buttons button {
+    padding: 8px 10px;
+  }
+
+  .save-section {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .save-button {
+    width: 100%;
+  }
+}
+
+
+
+/* Jobs dashboard */
+
+.jobs-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 36px 24px;
+}
+
+.jobs-heading,
+.jobs-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 20px;
 }
 
-#shape-buttons{
+.page-eyebrow {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+}
+
+.jobs-heading h1 {
+  font-size: 30px;
+  margin: 0;
+  color: #172033;
+}
+
+.page-description,
+.jobs-section-heading p {
+  color: #64748b;
+  margin-top: 8px;
+}
+
+.jobs-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 32px 0 40px;
+}
+
+.summary-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 22px;
   display: flex;
+  flex-direction: column;
   gap: 10px;
 }
 
-#shape-selector button.selected {
-  background-color: #2563eb;
-  color: white;
-  border: 1px solid #2563eb;
+.summary-card span {
+  color: #64748b;
+  font-size: 14px;
 }
 
-
-#material-selector {
-  display: flex;
-  gap: 20px;
+.summary-card strong {
+  color: #172033;
+  font-size: 28px;
 }
 
-#material-buttons{
-  display: flex;
-  gap: 5px;
-}
-#material-selector button.selected {
-  background-color: #2563eb;
-  color: white;
-  border: 1px solid #2563eb;
+.summary-card small {
+  color: #94a3b8;
 }
 
-#edge-selector {
-  display: flex;
-  gap: 20px;
-}
-.edge-buttons{
-  display: flex;
-  gap: 10px;
+.jobs-section-heading {
+  margin-bottom: 18px;
 }
 
-#edge-selector button.selected {
-  background-color: #2563eb;
-  color: white;
-  border: 1px solid #2563eb;
-} 
-
-.corner-buttons{
-  display: flex;
-  gap: 10px;
-}
-.corner-selector button.selected {
-  background-color: #2563eb;
-  color: white;
-  border: 1px solid #2563eb;
+.jobs-section-heading h2 {
+  margin: 0;
+  font-size: 20px;
+  color: #172033;
 }
 
-
-.sink-buttons{
-  display: flex;
-  gap: 10px;
+.jobs-section-heading p {
+  margin-bottom: 0;
+  font-size: 14px;
 }
-.sink-selector button.selected {
-  background-color: #2563eb;
-  color: white;
-  border: 1px solid #2563eb;
-} 
 
-.error{
-  color: red;
+.jobs-count {
+  background: #f1f5f9;
+  color: #475569;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+.jobs-table-wrapper {
+  overflow-x: auto;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.jobs-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 850px;
+}
+
+.jobs-table th {
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 11px;
+  letter-spacing: 0.7px;
+  text-align: left;
+  padding: 16px;
+  white-space: nowrap;
+}
+
+.jobs-table td {
+  padding: 18px 16px;
+  border-top: 1px solid #f1f5f9;
+  color: #475569;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.jobs-table tbody tr:hover {
+  background: #fafcff;
+}
+
+.job-id {
+  color: #94a3b8 !important;
+  font-weight: 600;
+}
+
+.customer-cell {
+  color: #172033 !important;
+  font-weight: 600;
+}
+
+.material-tag {
+  display: inline-block;
+  background: #f1f5f9;
+  color: #334155;
+  border-radius: 6px;
+  padding: 5px 9px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.price-cell {
+  color: #172033 !important;
+  font-weight: 700;
+}
+
+.view-job-link {
+  color: #2563eb;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.view-job-link:hover {
+  text-decoration: underline;
+}
+
+.empty-jobs {
+  text-align: center;
+  padding: 55px 20px;
+  background: #fff;
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+}
+
+.empty-jobs h3 {
+  color: #172033;
+  margin-bottom: 8px;
+}
+
+.empty-jobs p {
+  color: #64748b;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 650px) {
+  .jobs-page {
+    padding: 24px 16px;
+  }
+
+  .jobs-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .jobs-summary {
+    grid-template-columns: 1fr;
+    margin: 24px 0 32px;
+  }
 }

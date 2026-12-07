@@ -18,17 +18,7 @@ import SinkSelector from './SinkSelector';
 
 import PriceBreakdown from './PriceBreakdown';
 
-type Shape = 'Rectangle' | 'L' | 'U';
-
-type Material = 'Granite' | 'Quartz' | 'Marble';
-
-type EdgeProfile = 'Eased' | 'Bullnose' | 'Ogee';
-
-type CornerStyle = 'Standard' | 'Rounded' | 'Beveled';
-
-
-type SinkType = 'None' | 'Single' | 'Double';
-
+import  type { Shape,Material,EdgeProfile,CornerStyle,SinkType } from './types';
 
 
 
@@ -247,70 +237,112 @@ if (
   }
   
 
-  return (
-    <div>
-      <h1>Countertop Editor</h1>
-
-
-      <div className="form-group">
-      <label htmlFor="customerName">Customer Name</label>
-      <input
-      id="customerName"
-      type="text"
-      value={customerName}
-      onChange={(e) => HandleNameChange(e.target.value)}
-      placeholder="Enter customer name"/>
+return (
+  <div className="editor-page">
+    <div className="page-heading">
+      <div>
+        <p className="eyebrow">COUNTERTOP ESTIMATOR</p>
+        <h1>Design your countertop</h1>
+        <p className="page-description">
+          Configure dimensions, materials and finishes to calculate your estimate.
+        </p>
+      </div>
     </div>
 
-      <div id="editor-container">
-        <div id="editor-sidebar">
-          <div>Configuration</div>
+    <div className="customer-card">
+      <div className="form-group">
+        <label htmlFor="customerName">Customer Name</label>
+        <input
+          id="customerName"
+          type="text"
+          value={customerName}
+          onChange={(e) => HandleNameChange(e.target.value)}
+          placeholder="Enter customer name"
+        />
+      </div>
+    </div>
 
-        
-         
-            <ShapeSelector selectedShape={selectedShape} onShapeSelect={setSelectedShape} />
+    <div id="editor-container">
+      <div id="editor-sidebar">
+        <div className="section-heading">Configuration</div>
 
-            {selectedShape !== null && (
+        <ShapeSelector
+          selectedShape={selectedShape}
+          onShapeSelect={setSelectedShape}
+        />
 
+        {selectedShape !== null && (
+          <DimensionInputs
+            width={width}
+            length={length}
+            depth={depth}
+            onWidthChange={setWidth}
+            onLengthChange={setLength}
+            onDepthChange={setDepth}
+            selectedShape={selectedShape}
+          />
+        )}
 
-            <DimensionInputs width={width} length={length} depth={depth} onWidthChange={setWidth} 
-            onLengthChange={setLength} onDepthChange={setDepth} selectedShape={selectedShape}/>
-            
-            )}
-            <MaterialSelector selectedMaterial={selectedMaterial} onMaterialChange={setSelectedMaterial} />
+        <MaterialSelector
+          selectedMaterial={selectedMaterial}
+          onMaterialChange={setSelectedMaterial}
+        />
 
-            
-            
-            <EdgeSelector selectedEdge={selectedEdge} onEdgeSelect={setSelectedEdge} />
+        <EdgeSelector
+          selectedEdge={selectedEdge}
+          onEdgeSelect={setSelectedEdge}
+        />
 
-            <CornerSelector selectedCorner={selectedCorner} onCornerSelect={setSelectedCorner} />
+        <CornerSelector
+          selectedCorner={selectedCorner}
+          onCornerSelect={setSelectedCorner}
+        />
 
-            <SinkSelector selectedSink={selectedSink} onSinkSelect={setSelectedSink} />
-            <PriceBreakdown
-  materialCost={pricing.materialCost}
-  edgeCost={pricing.edgeCost}
-  cornerCost={pricing.cornerCost}
-  sinkCost={pricing.sinkCost}
-  totalPrice={pricing.totalPrice}
-/>
-         
-          
-        </div>
+        <SinkSelector
+          selectedSink={selectedSink}
+          onSinkSelect={setSelectedSink}
+        />
 
-        <div id="editor-drawing">
-         <CountertopDrawing length={length} width={width} depth={depth} selectedShape={selectedShape}  selectedSink={selectedSink}/>
-        </div>
+        <PriceBreakdown
+          materialCost={pricing.materialCost}
+          edgeCost={pricing.edgeCost}
+          cornerCost={pricing.cornerCost}
+          sinkCost={pricing.sinkCost}
+          totalPrice={pricing.totalPrice}
+        />
       </div>
 
-      <div>
+      <div id="editor-drawing">
+        <div className="drawing-heading">
+          <div>
+            <h2>Countertop Preview</h2>
+            <p>Live visualization of your configuration</p>
+          </div>
+          <span className="live-indicator">Live preview</span>
+        </div>
+
+        <CountertopDrawing
+          length={length}
+          width={width}
+          depth={depth}
+          selectedShape={selectedShape}
+          selectedSink={selectedSink}
+        />
+      </div>
+    </div>
+
+    <div className="save-section">
       {error && <p className="error">{error}</p>}
 
-      <button onClick={handleSave} disabled={saving}>
-      {saving ? 'Saving...' : 'Save Estimate'}
+      <button
+        className="save-button"
+        onClick={handleSave}
+        disabled={saving}
+      >
+        {saving ? 'Saving...' : 'Save Estimate'}
       </button>
-      </div>
     </div>
-  );
+  </div>
+);
 }
-
 export default CountertopEditor;

@@ -1,12 +1,5 @@
-type DimensionInputsProps = {
-  width: number | null;
-  length: number | null;
-  depth: number | null;
-  selectedShape: 'Rectangle' | 'L' | 'U' | null;
-  onWidthChange: (value: number | null) => void;
-  onLengthChange: (value: number | null) => void;
-  onDepthChange: (value: number | null) => void;
-};
+
+import type { DimensionInputsProps } from './types';
 
 function DimensionInputs({
   width,
@@ -17,42 +10,54 @@ function DimensionInputs({
   onLengthChange,
   onDepthChange,
 }: DimensionInputsProps) {
-
-
-
   return (
-    <div>
-      <label>Length (inches)</label>
+    <div className="dimension-inputs">
+      <label htmlFor="length">Length (inches)</label>
       <input
+        id="length"
         type="number"
         min={0}
-        value={length??''}
-        onChange={(e) => onLengthChange(e.target.value === '' ? null : Number(e.target.value))}
+        step="any"
+        value={length ?? ''}
+        onChange={(e) =>
+          onLengthChange(
+            e.target.value === '' ? null : Number(e.target.value)
+          )
+        }
       />
 
-      <label>Width (inches)</label>
+      <label htmlFor="width">Width (inches)</label>
       <input
+        id="width"
         type="number"
         min={0}
-        value={width?? ''}
-        onChange={(e) => onWidthChange(e.target.value === '' ? null : Number(e.target.value))}
+        step="any"
+        value={width ?? ''}
+        onChange={(e) =>
+          onWidthChange(
+            e.target.value === '' ? null : Number(e.target.value)
+          )
+        }
       />
-   
 
-    {selectedShape !== 'Rectangle' && selectedShape !== null && (
-  <>
-    <label>Depth (inches)</label>
-    <input
-      type="number"
-      min={0}
-      value={depth ?? ''}
-      onChange={(e) =>
-        onDepthChange(e.target.value === '' ? null : Number(e.target.value))
-      }
-    />
-  </>
-)}
-  </div>
+      {selectedShape !== 'Rectangle' && selectedShape !== null && (
+        <>
+          <label htmlFor="depth">Depth (inches)</label>
+          <input
+            id="depth"
+            type="number"
+            min={0}
+            step="any"
+            value={depth ?? ''}
+            onChange={(e) =>
+              onDepthChange(
+                e.target.value === '' ? null : Number(e.target.value)
+              )
+            }
+          />
+        </>
+      )}
+    </div>
   );
 }
 
