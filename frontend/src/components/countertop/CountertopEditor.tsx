@@ -227,7 +227,7 @@ if (
   "totalPrice :" ,pricing.totalPrice)
 
 
-  function HandleNameChange(value){
+  function HandleNameChange(value:string){
 
 
     setCustomerName(value)
