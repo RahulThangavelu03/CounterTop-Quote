@@ -108,3 +108,7 @@ th { font-weight: 600; background: #eef1f4; }
   color: white;
   border: 1px solid #2563eb;
 } 
+
+.error{
+  color: red;
+}

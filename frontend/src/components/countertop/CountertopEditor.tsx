@@ -178,6 +178,24 @@ const handleSave = async () => {
     return;
   }
 
+  if (
+  selectedShape === 'L' &&
+  depth !== null &&
+  (depth >= length || depth >= width)
+) {
+  setError('L shape depth must be smaller than length and width.');
+  return;
+}
+
+if (
+  selectedShape === 'U' &&
+  depth !== null &&
+  (depth >= width || 2 * depth >= length)
+) {
+  setError('U shape depth is too large for these dimensions.');
+  return;
+}
+
   setSaving(true);
   setError('');
 
